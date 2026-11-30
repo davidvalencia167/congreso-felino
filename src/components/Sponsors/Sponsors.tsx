@@ -9,6 +9,9 @@ import HDC from "../../assets/HDC.jpg";
 import JaimeCastrillo from "../../assets/JC.jpg";
 import Glovetz from "../../assets/Glovetz.jpeg";
 import Innovett from "../../assets/innovett.jpeg";
+import Brit from "../../assets/Brit logo.jpeg"
+import Ferlab from "../../assets/LOGO FERLAB.jpg";
+import CerroVerde from "../../assets/Logo_Cerro_Verde.png";
 
 type Sponsor = {
     name: string;
@@ -25,7 +28,10 @@ const SPONSORS: Sponsor[] = [
     { name: "HDC", logo: HDC },
     { name: "JC", logo: JaimeCastrillo },
     { name: "Glovetz", logo: Glovetz },
-    { name: "Innovett animal care", url: "https://innovett.com/", logo: Innovett }, 
+    { name: "Innovett animal care", url: "https://innovett.com/", logo: Innovett },
+    { name: "Brit", url: "https://britcare.co/", logo: Brit },
+    { name: "Ferlab", url: "https://ferlabca.com/", logo: Ferlab },
+    { name: "Cerro Verde", logo: CerroVerde }, 
 ]
 
 function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
