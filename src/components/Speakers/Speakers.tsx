@@ -26,7 +26,7 @@ export function Speakers() {
                     {
                         speakersData.map((s) => (
                             <article key={s.n} className="group overflow-hidden rounded-3xl bg-peach-soft border border-border hover:shadow-warm transition-all duration-300 flex flex-col">
-                                <div className="aspect-[4/5] overflow-hidden">
+                                <div className="aspect-4/5 overflow-hidden">
                                     <img
                                         src={s.i}
                                         alt={s.n}
@@ -52,7 +52,7 @@ export function Speakers() {
 
             {
                 active && (
-                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 bg-black/80 backdrop-blur-sm" onClick={() => setActive(null)}>
+                    <div className="fixed inset-0 z-100 flex items-center justify-center p-4 md:p-6 bg-black/80 backdrop-blur-sm" onClick={() => setActive(null)}>
                         <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-card border border-border shadow-warm" onClick={(e) => e.stopPropagation()}>
                             <button type="button" onClick={() => setActive(null)} aria-label="Cerrar" className="absolute right-4 top-4 z-10 rounded-full bg-background/70 background-blur p-2 text-foreground hover:bg-terracotta hover:text-primary-foreground transtion-colors">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -60,7 +60,7 @@ export function Speakers() {
                                 </svg>
                             </button>
                             <div className="grid md:grid-cols-[280px_1fr]">
-                                <div className="aspect-[4/5] md:aspect-auto overflow-hidden md:rounded-l-3xl">
+                                <div className="aspect-4/5 md:aspect-auto overflow-hidden md:rounded-l-3xl">
                                     <img src={active.i} alt={active.n} className="h-full w-full object-cover" />
                                 </div>
                                 <div className="p-6 md:p-8">

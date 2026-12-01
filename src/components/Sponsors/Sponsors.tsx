@@ -12,25 +12,31 @@ import Innovett from "../../assets/innovett.jpeg";
 import Brit from "../../assets/Brit logo.jpeg"
 import Ferlab from "../../assets/LOGO FERLAB.jpg";
 import CerroVerde from "../../assets/Logo_Cerro_Verde.png";
-
+import Vino from "../../assets/Vinno.jpeg";
+import RealSeguros from "../../assets/Real Seguros.jpeg";
+import Proconvet from "../../assets/Proconvet.png";
 type Sponsor = {
     name: string;
     url?: string;
     logo?: string;
+    large?: boolean;
 };
 
 const SPONSORS: Sponsor[] = [
-    { name: "Laboratorios König", url: "https://koniglab.com", logo: König },
-    { name: "Rapivet Pharma", url: "https://rapivet.com", logo: Rapivet },
-    { name: "Purina Pro Plan", url: "https://www.purina.com/pro-plan", logo: Purina },
-    { name: "Golden Vets", logo: GoldenVets },
+    { name: "Purina Pro Plan", url: "https://www.purina.com/pro-plan", logo: Purina, large: true },
+    { name: "Golden Vets", logo: GoldenVets, large: true },
     { name: "Agriquimvet", url: "https://www.agriquimvet.com", logo: Agriquimvet },
+    { name: "Glovetz", logo: Glovetz },
+    { name: "Brit", url: "https://britcare.co/", logo: Brit },
+    { name: "Innovett animal care", url: "https://innovett.com/", logo: Innovett },
+    { name: "Vinno", url: "https://fidesmedical.net/site/", logo: Vino },
+    { name: "Real Seguros", url: "https://real-seguros.com/", logo: RealSeguros, large: true },
+    { name: "Proconvet", url: "https://proconvet.com/", logo: Proconvet, large: true},
+    { name: "Rapivet Pharma", url: "https://rapivet.com", logo: Rapivet, large: true },
+    { name: "Ferlab", url: "https://ferlabca.com/", logo: Ferlab, large: true },
+    { name: "Laboratorios König", url: "https://koniglab.com", logo: König, large: true },
     { name: "HDC", logo: HDC },
     { name: "JC", logo: JaimeCastrillo },
-    { name: "Glovetz", logo: Glovetz },
-    { name: "Innovett animal care", url: "https://innovett.com/", logo: Innovett },
-    { name: "Brit", url: "https://britcare.co/", logo: Brit },
-    { name: "Ferlab", url: "https://ferlabca.com/", logo: Ferlab },
     { name: "Cerro Verde", logo: CerroVerde }, 
 ]
 
@@ -41,7 +47,11 @@ function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
         src={sponsor.logo}
         alt={`Logo de ${sponsor.name}`}
         loading="lazy"
-        className="max-h-20 max-w-52 object-contain"
+        className={
+          sponsor.large
+            ? "h-36 max-w-80 scale-125 object-contain"
+            : "h-28 max-w-72 object-contain"
+        }
       />
     );
   }
@@ -71,17 +81,17 @@ export function Sponsors() {
                         SPONSORS.map((sponsor) => {
                             const card = (
                                 <>
-                                <div className="flex h-20 items-center justify-center">
+                                <div className="flex h-36 items-center justify-center">
                                     <SponsorLogo sponsor={sponsor}/>
                                 </div>
-                                <span className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a49c92]">
+                                <span className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a49c92]">
                                     {sponsor.name}
                                     {sponsor.url && <ExternalLink className="h-3 w-3" aria-hidden="true" />}
                                 </span>
                                 </>
                             );
 
-                            const className = "group flex flex-col justify-center rounded-2xl border border-[#e6e0d6] bg-white/80 p-5 transition-all hover:-translate-y-1 hover:border-[#D4A236]/60 hover:shadow-lg";
+                            const className = "group flex flex-col justify-center rounded-2xl border border-[#e6e0d6] bg-white/80 p-6 transition-all hover:-translate-y-1 hover:border-[#D4A236]/60 hover:shadow-lg";
 
                             return sponsor.url ? (
                                 <a key={sponsor.name} href={sponsor.url} target="_blank" rel="noopener noreferrer" className={className} aria-label={`Visitar el sitio oficial de ${sponsor.name}`}>{card}</a>

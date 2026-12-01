@@ -28,7 +28,7 @@ export function Venue() {
             <div className="mx-auto max-w-7xl px-5 md:px-8 grid gap-12 lg:grid-cols-2 lg:items-center">
                 <div className="relative">
                     <div className="absolute -inset-3 -z-10 rounded-[2.5rem] bg-terracotta/15 blur-2xl"/>
-                    <div className="relative overflow-hidden rounded-[2rem] shadow-warm aspect-[4/3] bg-card">
+                    <div className="relative overflow-hidden rounded-4xl shadow-warm aspect-4/3 bg-card">
                         {
                             photos.map((p, idx) => (
                                 <img key={p.src} src={p.src} alt={p.alt} loading="lazy" width={1280} height={960} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${idx === i ? "opacity-100": "opacity-0"}`} />
