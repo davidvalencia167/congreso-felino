@@ -8,6 +8,7 @@ import { Presale } from '#/components/Presale/Presale'
 import { Princing } from '#/components/Pricing/Pricing'
 import { Prizes } from '#/components/Prizes/Prizes'
 import { Program } from '#/components/Program/Program'
+import { Rooms } from '#/components/Rooms/Rooms'
 import { Speakers } from '#/components/Speakers/Speakers'
 import { Sponsors } from '#/components/Sponsors/Sponsors'
 import { Venue } from '#/components/Venue/Venue'
@@ -46,6 +47,7 @@ function Index() {
           <Presale/>
           <Princing/>
           <Venue/>
+          <Rooms/>
           <NearbyPlaces/>
           <Prizes/>
           <Sponsors/>

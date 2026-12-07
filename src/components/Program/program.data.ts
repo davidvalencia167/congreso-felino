@@ -54,6 +54,6 @@ export const program: {day1: DayProgram; day2: DayProgram} = {
             {t: "16:00 - 16:30", title: "Receso", tag: "Pausa"},
             {t: "16:30 - 17:15", title: "Laringitis obstructiva", sub: "Dr. Bruzzone"},
             {t: "17:30 - 18:15", title:"Abordaje diagnóstico del pénfigo felino", sub: "Dr. Lugo"}
-        ]
-    }
-}
+        ],
+    },
+};

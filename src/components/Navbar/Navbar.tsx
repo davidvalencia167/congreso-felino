@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "../../assets/logo-ivec.jpeg";
+import logo from "../../assets/logo-cvf.jpg"; 
 
 
 const links = [
@@ -8,6 +8,7 @@ const links = [
     {href: "#programa", label: "Programa"},
     {href: "#inscripcion", label: "Inscripción"},
     {href: "#sede", label: "Sede"},
+    {href: "#salas", label: "Salas"},
     {href: "#lugares-cercanos", label: "Lugares cercanos"},
     {href: "#premios", label: "Premios"},
     {href: "#faq", label: "FAQ"}
@@ -37,7 +38,7 @@ export function Navbar() {
                 <div className="leading-tight">
                     <div className="font-display text-lg font-bold tracking-tight">IVEC</div>
                     <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                        Congreso Felino
+                        Congreso Veterinario Felino
                     </div>
                 </div>
             </a>
