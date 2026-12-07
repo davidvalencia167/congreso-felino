@@ -1,5 +1,5 @@
 
-import logo from "../../assets/logo-ivec.jpeg";
+import logo from "../../assets/logo-cvf.jpg";
 import { Link } from "@tanstack/react-router";
 
 export function Footer() {
@@ -11,7 +11,7 @@ export function Footer() {
                         <img src={logo} alt="IVEC" className="h-12 w-12 rounded-full" />
                         <div>
                             <div className="font-display font-bold">IVEC</div>
-                            <div className="text-xs text-muted-foreground">Congreso Felino</div>
+                            <div className="text-xs text-muted-foreground">Congreso Veterinario Felino</div>
                         </div>
                     </div>
                     <p className="mt-4 text-sm text-muted-foreground">
