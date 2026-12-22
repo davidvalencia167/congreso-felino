@@ -15,6 +15,14 @@ import CerroVerde from "../../assets/Logo_Cerro_Verde.png";
 import Vino from "../../assets/Vinno.jpeg";
 import RealSeguros from "../../assets/Real Seguros.jpeg";
 import Proconvet from "../../assets/Proconvet.png";
+import Nutrina from "../../assets/Nutrina.jpeg";
+import Whiskas from "../../assets/Whiskas.jpeg";
+import Robin from "../../assets/Robin.jpeg";
+import HO from "../../assets/LOGO HO Negro.png";
+import NutriSource from "../../assets/Nutri_Source.jpeg";
+import Nextgard from "../../assets/Nexgard_Combo.jpeg";
+import rufia from "../../assets/LOGO Rufia negro.png";
+import SHS from "../../assets/SHS Vet Care.jpg";
 type Sponsor = {
     name: string;
     url?: string;
@@ -24,20 +32,28 @@ type Sponsor = {
 
 const SPONSORS: Sponsor[] = [
     { name: "Purina Pro Plan", url: "https://www.purina.com/pro-plan", logo: Purina, large: true },
-    { name: "Golden Vets", logo: GoldenVets, large: true },
     { name: "Agriquimvet", url: "https://www.agriquimvet.com", logo: Agriquimvet },
+    { name: "Nutrina", url: "https://nutriservi.com.ve/", logo: Nutrina},
+    { name: "Golden Vets", logo: GoldenVets, large: true },
     { name: "Glovetz", logo: Glovetz },
-    { name: "Brit", url: "https://britcare.co/", logo: Brit },
-    { name: "Innovett animal care", url: "https://innovett.com/", logo: Innovett },
-    { name: "Vinno", url: "https://fidesmedical.net/site/", logo: Vino },
-    { name: "Real Seguros", url: "https://real-seguros.com/", logo: RealSeguros, large: true },
-    { name: "Proconvet", url: "https://proconvet.com/", logo: Proconvet, large: true},
-    { name: "Rapivet Pharma", url: "https://rapivet.com", logo: Rapivet, large: true },
-    { name: "Ferlab", url: "https://ferlabca.com/", logo: Ferlab, large: true },
     { name: "Laboratorios König", url: "https://koniglab.com", logo: König, large: true },
+    { name: "Cerro Verde", logo: CerroVerde },
+    { name: "Innovett animal care", url: "https://innovett.com/", logo: Innovett },
+    { name: "Brit", url: "https://britcare.co/", logo: Brit },
+    { name: "Rapivet Pharma", url: "https://rapivet.com", logo: Rapivet, large: true },
+    { name: "Vinno", url: "https://fidesmedical.net/site/", logo: Vino },
+    { name: "Whiskas", url: "https://www.whiskas.co/", logo: Whiskas},
+    { name: "Real Seguros", url: "https://real-seguros.com/", logo: RealSeguros, large: true },
+    { name: "Ferlab", url: "https://ferlabca.com/", logo: Ferlab, large: true },
+    { name: "Ediciones Robin", logo: Robin, large: true},
+    { name: "Proconvet", url: "https://proconvet.com/", logo: Proconvet, large: true},
+    { name: "Happy One", url: "https://happyone.pt/happyone/es/", logo: HO,},
     { name: "HDC", logo: HDC },
     { name: "JC", logo: JaimeCastrillo },
-    { name: "Cerro Verde", logo: CerroVerde }, 
+    { name: "Nutri Source", url: "https://nutrisource.co/", logo: NutriSource},
+    { name: "Nexgard Combo", url: "https://nexgard.com.co/", logo: Nextgard},
+    { name: "Rufia", logo: rufia, large: true},
+    { name: "SHS Vet Care", logo: SHS, large: true}
 ]
 
 function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
