@@ -34,6 +34,8 @@
   --color-terracotta: oklch(0.72 0.16 40);
   --color-terracotta-deep: oklch(0.82 0.14 55);
   --color-cocoa: oklch(0.28 0.05 40);
+  --color-festive-gold: oklch(0.82 0.12 85);
+  --color-festive-light: oklch(0.93 0.08 90);
 
   /* Semantic surface + text */
   --color-background: #121212;
@@ -187,4 +189,15 @@
     background-color: rgba(212, 162, 54, 0.06);
     box-shadow: 0 18px 50px -18px rgba(212, 162, 54, 0.45);
   }
+}
+
+.christmas-panel {
+  background: radial-gradient(ellipse at 80% 50%, color-mix(in oklab, var(--color-festive-gold) 12%, transparent), transparent 65%), var(--color-card);
+}
+.christmas-box, .christmas-lid {
+  background: linear-gradient(135deg, var(--color-card), var(--color-background));
+  box-shadow: 0 20px 60px -15px color-mix(in oklab, var(--color-festive-gold) 25%, transparent);
+}
+.christmas-ribbon, .christmas-bow {
+  background: linear-gradient(110deg, var(--color-festive-gold), var(--color-festive-light), var(--color-festive-gold));
 }

@@ -1,4 +1,5 @@
 import { About } from '#/components/About/About'
+import { ChristmasGift } from '#/components/ChristmasGift/ChristmasGift'
 import { FAQ } from '#/components/FAQ/FAQ'
 import { Footer } from '#/components/Footer/Footer'
 import { Hero } from '#/components/Hero/Hero'
@@ -44,6 +45,7 @@ function Index() {
           <About/>
           <Speakers/>
           <Program/>
+          <ChristmasGift/>
           <Presale/>
           <Princing/>
           <Venue/>
