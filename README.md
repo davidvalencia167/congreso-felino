@@ -1,194 +1,253 @@
-# Congreso Felino IVEC 2027
+# Congreso Veterinario Felino IVEC 2027
 
-Landing page y flujo de inscripción para el Congreso Veterinario Felino IVEC 2027, realizado en Barquisimeto, Venezuela. El proyecto combina un frontend moderno para marketing y registro con una pasarela de pagos en PHP para gestionar las transacciones con Bold y guardar la información en MySQL.
+Sitio oficial del Congreso Veterinario Felino IVEC 2027, realizado en Barquisimeto, Venezuela los días 25 y 26 de febrero de 2027.
 
-## Descripción general
+El proyecto incluye una landing page informativa, inscripción en línea y procesamiento de pagos mediante Bold. El frontend está desarrollado con React y TanStack Start, mientras que la API de pagos utiliza PHP y MySQL.
 
-Este proyecto está pensado para promocionar el congreso, mostrar ponentes, agenda, precios, ubicación y facilitar la inscripción de asistentes mediante un formulario y pago seguro. La experiencia principal se entrega en un sitio web desarrollado con React + TanStack Start, mientras que la lógica de pagos y webhooks se ejecuta en una API PHP independiente.
+## Contenido del sitio
 
-## Funcionalidades principales
+- Información general del congreso y ponentes internacionales
+- Agenda, sedes y lugares cercanos
+- Programa científico y actividades especiales
+- Precios y panel de inscripción
+- Patrocinadores y premios
+- Preguntas frecuentes
+- Política de tratamiento de datos
+- Botón de contacto mediante WhatsApp
 
-- Landing page con hero, información general, programa, ponentes y FAQ
-- Sección de precios con tres planes: Estudiante, Médico Veterinario y Muestra Comercial
-- Modal de inscripción con formulario externo y flujo de pago
-- Integración con Bold para crear intents de pago y verificar estado
-- Webhooks para registrar y actualizar pagos
-- Persistencia en MySQL para eventos de pago y confirmaciones
-- Soporte para correo de confirmación y variables de entorno por hosting
-
-## Stack tecnológico
+## Tecnologías
 
 ### Frontend
 
 - React 19
-- TanStack Start
-- Vite
-- Tailwind CSS
+- TanStack Start y TanStack Router
+- Vite 8
 - TypeScript
+- Tailwind CSS 4
+- Radix UI
+- Vitest y Testing Library
 
-### Backend de pagos
+### API y pagos
 
-- PHP 8.4+ (latest available security release)
-- MySQL
-- PDO para MySQL
-- Endpoint de pagos y webhooks bajo `api/`
+- PHP 8.4 o superior
+- MySQL mediante PDO
+- Bold Checkout
+- Webhooks firmados
+- `mail()` para confirmaciones por correo
 
-## Estructura del proyecto
+## Estructura
 
 ```text
 .
-├── api/                     # API PHP para pagos y webhooks
-│   ├── database.sql
+├── api/
+│   ├── config/
+│   │   ├── database.php       # conexión PDO a MySQL
+│   │   └── runtime.php       # validación de la versión PHP
 │   ├── payments/
+│   │   ├── create-intent.php # crea el registro y el pago Bold
+│   │   └── status.php        # consulta el estado de pago
 │   ├── webhooks/
-│   └── config/
-├── public/                 # assets públicos y estáticos
-├── src/                    # aplicación frontend
-│   ├── components/
+│   │   └── bold.php          # procesa eventos firmados de Bold
+│   └── database.sql          # esquema de registros
+├── public/                   # recursos públicos
+├── src/
+│   ├── assets/               # imágenes y videos
+│   ├── components/           # secciones y componentes reutilizables
+│   ├── hooks/
 │   ├── routes/
-│   └── lib/
-├── .env.example            # variables de entorno de ejemplo
-├── package.json            # scripts del proyecto
-├── vite.config.ts          # configuración de Vite
-├── README.md               # documentación del proyecto
-└── dist/                   # build de producción
+│   ├── main.tsx
+│   └── router.tsx
+├── .env.example
+├── package.json
+├── vite.config.ts
+└── dist/                     # build generado
 ```
 
 ## Requisitos
 
-- Node.js 18 o superior
+- Node.js 20.19 o superior
 - npm
-- PHP 8.4+ con extensiones `pdo_mysql` y `json` habilitadas
-- MySQL
-- Un dominio o subdominio público para la API PHP
+- PHP 8.4 o superior
+- Extensiones PHP `pdo_mysql` y `json`
+- MySQL o MariaDB compatible
+- Cuenta y credenciales de Bold
+- Hosting con soporte HTTPS para producción
 
 ## Instalación local
 
-1. Clona el repositorio
-2. Instala dependencias:
+1. Clona el repositorio:
+
+```bash
+git clone https://github.com/davidvalencia167/congreso-felino.git
+cd congreso-felino
+```
+
+2. Instala las dependencias:
 
 ```bash
 npm install
 ```
 
-3. Crea tu archivo de entorno local a partir del ejemplo:
+3. Crea el archivo de entorno:
 
 ```bash
 cp .env.example .env
 ```
 
-4. Ajusta los valores necesarios para tu entorno local o para el servidor final.
-5. Inicia el proyecto:
+4. Completa las variables necesarias.
+
+5. Inicia el servidor de desarrollo:
 
 ```bash
 npm run dev
 ```
 
-La app quedará disponible en:
-
-```text
-http://localhost:3000
-```
+La aplicación estará disponible en `http://localhost:3000`.
 
 ## Variables de entorno
 
-El archivo `.env.example` incluye estas variables:
+### Variables de la API PHP
+
+Estas variables deben configurarse en el servidor PHP, no dentro del código del frontend:
 
 ```env
-# Bold (server-side only)
 BOLD_IDENTITY_KEY=""
 BOLD_SECRET_KEY=""
 USD_TO_COP="4000"
 
-# Hostinger MySQL (server-side only)
 MYSQL_HOST="localhost"
 MYSQL_PORT="3306"
 MYSQL_DATABASE=""
 MYSQL_USER=""
 MYSQL_PASSWORD=""
 
-# Optional
 CORS_ORIGIN="https://tu-dominio.com"
 MAIL_FROM="no-reply@tu-dominio.com"
+```
 
-# Frontend build only; leave empty when API is on the same domain
+### Variable del frontend
+
+```env
 VITE_PAYMENT_API_URL=""
 ```
 
-Importante:
+- Déjala vacía si el frontend y `api/` están en el mismo dominio.
+- Si la API está separada, usa el dominio completo sin barra final, por ejemplo `https://api.tu-dominio.com`.
+- Esta variable debe definirse antes de ejecutar el build.
 
-- Las variables sensibles de la API no deben estar en el frontend.
-- En PHP, `process.env` o `.env` no se leen automáticamente en hosting compartido; normalmente se configuran en el panel del hosting.
-- `VITE_PAYMENT_API_URL` se usa al compilar el frontend para apuntar al backend público.
-
-## Scripts disponibles
+## Scripts
 
 ```bash
-npm run dev          # inicia el entorno de desarrollo
-npm run build        # construye producción
-npm run preview      # prueba el build localmente
-npm run test         # ejecuta pruebas con Vitest
-npm run lint         # analiza el código con ESLint
-npm run format       # formatea y corrige estilo
-npm run check        # valida formato con Prettier
+npm run dev             # servidor de desarrollo en el puerto 3000
+npm run generate-routes # regenera las rutas de TanStack Router
+npm run build           # genera el build de producción
+npm run preview         # sirve el build generado localmente
+npm run test            # ejecuta las pruebas con Vitest
+npm run lint            # ejecuta ESLint
+npm run format          # formatea el proyecto y corrige ESLint
+npm run check           # verifica el formato con Prettier
+npm run deploy          # ejecuta el build de producción
 ```
 
-## Despliegue
+## Base de datos
 
-### Frontend
+Importa el esquema incluido en `api/database.sql` desde phpMyAdmin o la consola de MySQL:
 
-1. Ejecuta:
-
-```bash
-npm run build
+```sql
+SOURCE api/database.sql;
 ```
 
-2. Sube el contenido generado en `dist/` a tu hosting público o carpeta de producción.
-3. Asegúrate de que la URL del frontend coincida con `CORS_ORIGIN` configurado en la API.
+La tabla `registrations` almacena:
 
-### API de pagos
+- Plan seleccionado
+- Datos del participante
+- Referencia de pago
+- Valor en USD
+- Estado y transacción proporcionada por Bold
+- Fechas de creación y actualización
 
-1. En el panel del hosting, selecciona PHP 8.4 o una versión posterior y aplica el último parche de seguridad disponible. No mantengas PHP 8.1, 8.2 o 8.3 en producción.
-2. Comprueba la versión activa desde el panel o ejecuta `php -v` en la consola del hosting. La API rechaza versiones inferiores a PHP 8.4.
-3. Sube la carpeta `api/` a un dominio o subdominio público, por ejemplo:
+## API de pagos
+
+### Crear intención de pago
 
 ```text
-https://api.tu-dominio.com
+POST /api/payments/create-intent.php
 ```
 
-4. Importa `api/database.sql` en phpMyAdmin o MySQL para crear la estructura necesaria.
-5. Configura las variables de entorno en el panel de PHP del hosting:
-   - `MYSQL_HOST`
-   - `MYSQL_PORT`
-   - `MYSQL_DATABASE`
-   - `MYSQL_USER`
-   - `MYSQL_PASSWORD`
-   - `BOLD_IDENTITY_KEY`
-   - `BOLD_SECRET_KEY`
-   - `USD_TO_COP`
-   - `CORS_ORIGIN`
-   - `MAIL_FROM`
+Cuerpo JSON:
 
-6. Define `VITE_PAYMENT_API_URL` antes de compilar el frontend, por ejemplo:
+```json
+{
+  "plan": "Estudiante",
+  "fullName": "Nombre del participante",
+  "email": "correo@ejemplo.com"
+}
+```
+
+Planes admitidos:
+
+| Plan               |   Valor |
+| ------------------ | ------: |
+| Estudiante         |  USD 60 |
+| Médico Veterinario | USD 100 |
+| Muestra Comercial  | USD 150 |
+
+El servidor convierte el valor a COP usando `USD_TO_COP`, genera una referencia única y crea la firma de integridad necesaria para Bold Checkout.
+
+### Consultar estado
 
 ```text
-https://api.tu-dominio.com
+GET /api/payments/status.php?reference=IVEC-XXXXXX-XXXXXX
 ```
 
-7. En Bold, configura el webhook para apuntar a:
+Estados posibles:
+
+- `pending`: pago pendiente
+- `paid`: pago aprobado
+- `failed`: pago rechazado o fallido
+
+## Webhook de Bold
+
+Configura en Bold la URL pública del webhook:
 
 ```text
 https://api.tu-dominio.com/webhooks/bold.php
 ```
 
-Usa HTTPS en producción y verifica que el dominio de `CORS_ORIGIN` coincida exactamente con el frontend.
+El webhook valida la firma `X-Bold-Signature`, busca el registro por referencia y actualiza el estado y el identificador de transacción. Cuando el pago pasa a `paid`, intenta enviar una confirmación al correo registrado.
 
-## Notas de desarrollo
+## Despliegue
 
-- El sitio está orientado a una marca premium y a una experiencia de evento con tono institucional y cálido.
-- La lógica visual y de contenido está centralizada en componentes dentro de `src/components/`.
-- Si se agregan nuevas secciones o se cambia la estructura del sitio, conviene mantener la navegación y el contenido del hero coherentes con la identidad del congreso.
+### Frontend
+
+1. Configura `VITE_PAYMENT_API_URL` si la API está en otro dominio.
+2. Ejecuta:
+
+```bash
+npm run build
+```
+
+3. Sube el contenido de `dist/` al hosting del sitio.
+
+### API PHP
+
+1. Selecciona PHP 8.4 o superior en el panel de hosting.
+2. Sube la carpeta `api/` a un dominio o subdominio HTTPS.
+3. Importa `api/database.sql`.
+4. Configura las variables de entorno de PHP y MySQL.
+5. Usa HTTPS y define `CORS_ORIGIN` con el origen exacto del frontend.
+6. Registra el webhook HTTPS en Bold.
+
+La API requiere que la aplicación PHP tenga acceso a PDO MySQL y devuelve un estado `503` si se ejecuta con una versión anterior a PHP 8.4.
+
+## Desarrollo y mantenimiento
+
+- Las secciones principales están dentro de `src/components/`.
+- Las rutas públicas están en `src/routes/`.
+- Los recursos de sección se encuentran en `src/assets/`.
+- Mantén actualizados los metadatos, el favicon y el sitemap al modificar datos generales del evento.
+- No publiques claves privadas de Bold ni contraseñas de MySQL en archivos versionados.
 
 ## Licencia
 
-Este proyecto es de uso interno para la operación del congreso y no tiene una licencia pública definida en este repositorio.
+Este proyecto es de uso interno para la operación del Congreso Veterinario Felino y no incluye una licencia pública de distribución o modificación.
